@@ -93,8 +93,11 @@
   .btn.primary { background: #e2ba6a; border-color: #e2ba6a; color: #10272e; }
   .btn.primary:hover { background: #ecc983; }
 
-  /* Physiotherapy background art in the hero */
-  .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  /* Physiotherapy background art in the hero.
+     Two separate drawings, each pinned to its own edge, so they show on every screen size. */
+  .hero-art { position: absolute; top: 0; height: 100%; z-index: 0; pointer-events: none; }
+  .hero-art.left  { left: 0;  width: 170px; }
+  .hero-art.right { right: 0; width: 260px; }
   .hero-art .w { stroke: #fff; opacity: .13; fill: none; stroke-width: 2; stroke-linecap: round; }
   .hero-art .g { stroke: #e2ba6a; opacity: .4; fill: none; stroke-width: 2; stroke-linecap: round; }
   .hero-art .dot { fill: #e2ba6a; opacity: .55; }
@@ -256,7 +259,9 @@
   @media (max-width: 860px) {
     .hero { padding: 40px 0 92px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
-    .hero-art { opacity: .5; }
+    /* Phone and tablet: goniometer and figure beside the photo, spine lower on the right edge */
+    .hero-art.right { top: 12px; width: 150px; height: 324px; }
+    .hero-art.left  { top: auto; bottom: 96px; left: auto; right: 10px; width: 86px; height: 240px; }
     .photo { order: -1; justify-self: start; max-width: 168px; }
     .photo .frame span { font-size: 40px; }
     .stats, .cgrid { grid-template-columns: repeat(2, 1fr); }
@@ -306,8 +311,8 @@
 
 <header class="hero" id="top">
 
-  <svg class="hero-art" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <!-- Spine -->
+  <!-- Background art, left: spine -->
+  <svg class="hero-art left" viewBox="45 65 150 420" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
     <g class="w">
       <rect x="95"  y="80"  width="30" height="16" rx="6"/>
       <rect x="106" y="108" width="32" height="16" rx="6"/>
@@ -325,7 +330,10 @@
       <rect x="81"  y="444" width="56" height="16" rx="6"/>
     </g>
     <path class="g sweep" d="M168 90 C210 180 150 300 120 370 S130 440 150 470"/>
+  </svg>
 
+  <!-- Background art, right: goniometer and movement figure -->
+  <svg class="hero-art right" viewBox="1225 0 220 475" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
     <!-- Goniometer -->
     <g class="w">
       <circle cx="1330" cy="110" r="100"/>
@@ -386,7 +394,7 @@
 <main class="wrap">
 
   <div class="stats">
-    <div class="stat"><b id="statCount" data-count="17">17</b><span>CPD certificates on record</span></div>
+    <div class="stat"><b id="statCount" data-count="28">28</b><span>CPD certificates on record</span></div>
     <div class="stat"><b id="statDha" data-count="35.5">35.5</b><span>DHA-accredited CPD points</span></div>
     <div class="stat"><b>Since 2020</b><span>Clinical practice, UAE and India</span></div>
   </div>
@@ -521,9 +529,9 @@
     <div class="lic">
       <div>DHA Licensed Physiotherapist<small>Dubai Health Authority · Unique ID 25748870</small></div>
       <div>Certified Pregnancy &amp; Post Natal Rehab Therapist<small>RIIHSR with Pelvicare · Online</small></div>
-      <div>Certified Dry Needling Practitioner</div>
-      <div>Therapeutic Taping</div>
-      <div>Certified Diabetic Educator</div>
+      <div>Certified Dry Needling Practitioner<small>Academy of Exercise Health and Therapy · May 2022</small></div>
+      <div>On-Field Therapeutic Taping Therapist<small>Eploris with KAPC · Level 1 &amp; 2 · Feb 2022</small></div>
+      <div>Certified Diabetic Educator<small>National Diabetes Educator Program (NDEP)</small></div>
       <div>Basic Life Support (BLS)<small>American Heart Association · Valid until May 2027</small></div>
     </div>
 
@@ -560,7 +568,7 @@
         <ul>
           <li>International Study Programme with Adventist University of Health Sciences, Florida, USA (Feb to Mar 2018)</li>
           <li>Chartered Society of Physiotherapy Teachers, National Conference (May 2018)</li>
-          <li>Physio 2020 International Physiotherapy Conference, JDT Islam Orphanage and Educational Institutions</li>
+          <li>Physio 2020 International Physiotherapy Conference, JDT Islam Orphanage and Educational Institutions (27 to 28 Nov 2015)</li>
         </ul>
       </div>
     </div>
@@ -610,6 +618,7 @@ const CATEGORIES = [
   "Musculoskeletal & Sports",
   "Women's Health",
   "Neurological Rehabilitation",
+  "Diabetes Care",
   "Conferences"
 ];
 
@@ -719,6 +728,20 @@ const CERTS = [
     ref: "Approval No. 53950 · Certificate CPD_53950_20240223_3804",
     verify: "", file: "gcc-cardiorenal-summit-2024.pdf" },
 
+  { d: "2023-08-07", date: "7 Aug 2023", cat: "Licence & Mandatory Training",
+    title: "BLS Provider (CPR and AED): Previous Certification",
+    provider: "American Heart Association · SIMS Healthcare Private Limited, Hyderabad",
+    credits: "Expired Aug 2025 · Renewed May 2025", dha: 0,
+    ref: "eCard code 235609354276 · Training Center ID ZZ21340",
+    verify: "https://ecards.heart.org/international", file: "aha-bls-provider-2023.pdf" },
+
+  { d: "2022-12-31", date: "2022 to 2023", cat: "Diabetes Care",
+    title: "Diabetes Educator: National Diabetes Educator Program (NDEP)",
+    provider: "Dr. Mohan's Diabetes Education Academy (DMDEA), Indian College of Physicians (ICP) and Indian Academy of Diabetes (IAD)",
+    credits: "Qualified as Diabetes Educator", dha: 0,
+    ref: "Certificate No. NDEP 2022-23/01269 · Course trainer: Dr. Muhammed Afrose Kc",
+    verify: "", file: "diabetes-educator-ndep-2022.pdf" },
+
   { d: "2022-12-29", date: "29 Dec 2022", cat: "Musculoskeletal & Sports",
     title: "Blood Flow Restriction Training (BFRT)",
     provider: "Bangalore Physios · Dr. Durga Prathap",
@@ -726,12 +749,75 @@ const CERTS = [
     ref: "",
     verify: "", file: "bfrt-webinar-2022.jpg" },
 
+  { d: "2022-05-29", date: "28 to 29 May 2022", cat: "Musculoskeletal & Sports",
+    title: "Certified Dry Needling Practitioner: Workshop Transcript (Basic & Advance)",
+    provider: "Academy of Exercise Health and Therapy, with V Care Physiotherapy Clinic · Calicut, Kerala",
+    credits: "32 hours (16 online + 16 hands-on)", dha: 0,
+    ref: "Serial 2022/05/0031 and 2022/05/0061 · Instructor: Dr. Chirag Verma",
+    verify: "", file: "dry-needling-transcript-2022.pdf" },
+
+  { d: "2022-05-29", date: "29 May 2022", cat: "Musculoskeletal & Sports",
+    title: "Neurological and Sports Dry Needling (Advance)",
+    provider: "Academy of Exercise Health and Therapy, with V Care Physiotherapy Clinic · Calicut, Kerala",
+    credits: "8 academic hours", dha: 0,
+    ref: "S.No. 2022/05/0061 · Reg No. DL06D0021017 · Chief Instructor: Dr. Chirag Verma",
+    verify: "", file: "dry-needling-advance-2022.pdf" },
+
+  { d: "2022-05-28", date: "28 May 2022", cat: "Musculoskeletal & Sports",
+    title: "Musculoskeletal and Sports Dry Needling (Basic)",
+    provider: "Academy of Exercise Health and Therapy, with V Care Physiotherapy Clinic · Calicut, Kerala",
+    credits: "8 academic hours", dha: 0,
+    ref: "S.No. 2022/05/0031 · Reg No. DL06D0021017 · Chief Instructor: Dr. Chirag Verma",
+    verify: "", file: "dry-needling-basic-2022.pdf" },
+
+  { d: "2022-02-26", date: "26 to 27 Feb 2022", cat: "Musculoskeletal & Sports",
+    title: "On-Field Therapeutic Taping (Level 1 & 2)",
+    provider: "Eploris with KAPC · Kanhangad, Kerala · Dr Mayank Pushkar (PT), Chief Instructor",
+    credits: "16 credit hours", dha: 0,
+    ref: "Ref. No. EPA/22/7414 · Certified On-Field Therapeutic Taping Therapist (theory and practical examination)",
+    verify: "", file: "therapeutic-taping-2022.pdf" },
+
   { d: "2022-02-20", date: "20 Feb 2022", cat: "Licence & Mandatory Training",
     title: "Basic Life Support & Trauma Care: First Response Provider Course",
     provider: "ANGELS International Foundation, IMA Vadakara and Best Aide Diabetes Care",
     credits: "One-day course", dha: 0,
     ref: "IMA Hall, Vadakara, Kerala",
-    verify: "", file: "bls-trauma-care-2022.jpg" }
+    verify: "", file: "bls-trauma-care-2022.jpg" },
+
+  { d: "2019-04-09", date: "9 Apr 2019", cat: "Musculoskeletal & Sports",
+    title: "Manual Therapy Hands-On Training, Module 3: Spine and Temporomandibular Joint",
+    provider: "Lourde Institute of Allied Health Sciences, Taliparamba, Kerala · Resource person: Mr. Vipinnath",
+    credits: "7 contact hours", dha: 0,
+    ref: "Cervical, thoracic and lumbar spine, sacroiliac joint and temporomandibular joint",
+    verify: "", file: "manual-therapy-spine-tmj-2019.pdf" },
+
+  { d: "2019-02-22", date: "22 Feb 2019", cat: "Musculoskeletal & Sports",
+    title: "Manual Therapy Hands-On Training, Module 2: Lower Quadrant",
+    provider: "Lourde Institute of Allied Health Sciences, Taliparamba, Kerala · Resource person: Mr. Vipinnath",
+    credits: "7 contact hours", dha: 0,
+    ref: "Hip, knee and ankle joints and foot complex",
+    verify: "", file: "manual-therapy-lower-quadrant-2019.pdf" },
+
+  { d: "2019-02-16", date: "16 Feb 2019", cat: "Musculoskeletal & Sports",
+    title: "Manual Therapy Hands-On Training, Module 1: Upper Quadrant",
+    provider: "Lourde Institute of Allied Health Sciences, Taliparamba, Kerala · Resource person: Mr. Vipinnath",
+    credits: "7 contact hours", dha: 0,
+    ref: "Shoulder, elbow, radioulnar and wrist joints and joints of the hand",
+    verify: "", file: "manual-therapy-upper-quadrant-2019.pdf" },
+
+  { d: "2017-02-14", date: "14 to 15 Feb 2017", cat: "Licence & Mandatory Training",
+    title: "First Aid Management for Healthcare Professionals",
+    provider: "Lourde Institute of Allied Health Sciences, Taliparamba, Kerala · Resource person: Dr. Hemant Haridas",
+    credits: "14 hours of training and practice", dha: 0,
+    ref: "Seminar and hands-on training",
+    verify: "", file: "first-aid-management-2017.pdf" },
+
+  { d: "2015-11-27", date: "27 to 28 Nov 2015", cat: "Conferences",
+    title: "Physio 2020 International Physiotherapy Conference (Physio Global Conference)",
+    provider: "JDT Islam Orphanage and Educational Institutions · JDT Islam College of Physiotherapy, Kozhikode, Kerala",
+    credits: "Two-day conference", dha: 0,
+    ref: "",
+    verify: "", file: "physio-global-conference-2015.pdf" }
 ];
 
 /* Skill groups shown in the Expertise section.
